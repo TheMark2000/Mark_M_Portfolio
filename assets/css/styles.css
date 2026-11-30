@@ -561,3 +561,154 @@
         height: 160px;
       }
     }
+    /* Workflow graphic (About section) */
+.workflow {
+  position: relative;
+}
+
+/* The vertical line connecting the steps */
+.workflow:before {
+  content: '';
+  position: absolute;
+  left: 39px;
+  top: 40px;
+  bottom: 40px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cyber-blue), var(--cyber-teal));
+  opacity: 0.7;
+}
+
+.workflow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px 10px 10px;
+  margin-bottom: 22px;
+  background: rgba(26, 29, 33, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 45px 14px 14px 45px;
+  transition: var(--transition);
+}
+
+.workflow-step:last-child {
+  margin-bottom: 0;
+}
+
+.workflow-step:hover {
+  transform: translateX(8px);
+  border-color: var(--cyber-blue);
+}
+
+.workflow-icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--cyber-blue);
+  background: var(--darker);
+  border: 2px solid var(--cyber-blue);
+  box-shadow: 0 0 15px rgba(13, 202, 240, 0.35);
+}
+
+/* The last step turns teal to show the "finished" result */
+.workflow-step:last-child .workflow-icon {
+  color: var(--cyber-teal);
+  border-color: var(--cyber-teal);
+  box-shadow: 0 0 15px rgba(32, 201, 151, 0.4);
+}
+
+.workflow-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyber-teal);
+}
+
+.workflow-text h5 {
+  margin: 2px 0 4px;
+  font-size: 1.1rem;
+}
+
+.workflow-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+/* Tech accents */
+.hero-section h1,
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+}
+
+.hero-section h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+/* Small section tag in code style, e.g. "// projects" feel */
+/* Monospace accents */
+.hero-section p.lead:first-of-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  color: var(--cyber-blue);
+}
+
+.hero-section p.lead:first-of-type:before {
+  content: '> ';
+  color: var(--terminal-green);
+}
+
+.terminal-text,
+.workflow-label {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-text {
+  font-size: 0.9rem;
+  max-width: 100%;
+}
+/* Availability badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  border-radius: 30px;
+  background: rgba(57, 255, 20, 0.06);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--terminal-green);
+  box-shadow: 0 0 8px var(--terminal-green);
+  animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.section-sub {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: -25px;
+  margin-bottom: 40px;
+}
